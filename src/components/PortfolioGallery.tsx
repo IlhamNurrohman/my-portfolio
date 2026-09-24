@@ -18,10 +18,11 @@ const projects = [
 
 const otherProjects = [
   { name: 'Autoreconcile', client: 'PT. Bank Kalteng', role: 'Module Integration' },
-  { name: 'Silos Tapera', client: 'PT. Bank Kalteng', role: 'Bug Fixing' },
+  { name: 'Silos Tapera', client: 'PT. Bank Kalteng', role: 'Module Integration & Bug Fixing' },
   { name: 'Webmin Lelang', client: 'PT. Bank Kalteng', role: 'System Maintenance & Feature Updates' },
-  { name: 'Audit Remote', client: 'PT. BPR Eka Dharma', role: 'Module Integration' },
+  { name: 'Professional Certification', client: 'PT. LSPKS', role: 'Module Integration & Bug Fixing' },
   { name: 'ATA', client: 'PT. LSPKS', role: 'Bug Fixing & Feature Updates' },
+  { name: 'Audit Remote', client: 'PT. BPR Eka Dharma', role: 'Module Integration' },
   { name: 'POS & Kasir', client: 'PT. Artajasa', role: 'Frontend Contributor' },
 ];
 
