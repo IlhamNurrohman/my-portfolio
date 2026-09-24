@@ -27,7 +27,7 @@ export default function AboutSection() {
               <Paragraph style={{ color: '#aaa', fontSize: '1.25rem', lineHeight: 1.8, maxWidth: '500px', marginTop: '2rem', marginBottom: '2rem' }}>
                 Saya terbiasa mengelola sistem berkinerja tinggi, mengoptimalkan infrastruktur server untuk meminimalisasi waktu henti (downtime), serta mengembangkan fitur digital yang sangat responsif.
               </Paragraph>
-              <a href="https://drive.google.com/file/d/1jts1Pk2_ZL8etqorprF9UFjhDU6q5l6r/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+              <a href="https://drive.google.com/file/d/1IwSy69DDM4jGTfeK_coNsIubByPAnRBD/view?usp=sharing" target="_blank" rel="noopener noreferrer">
                 <Button type="primary" size="large" icon={<DownloadOutlined />} style={{ borderRadius: '25px', padding: '0 30px', height: '50px', fontSize: '1.1rem' }}>
                   Unduh CV Saya
                 </Button>
