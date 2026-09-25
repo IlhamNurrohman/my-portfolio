@@ -8,7 +8,7 @@ import { DownloadOutlined } from '@ant-design/icons';
 const { Title, Paragraph } = Typography;
 
 export default function AboutSection() {
-  const skills = ['Next.js', 'React.js', 'JS (ES6+)', 'TypeScript', 'Laravel', 'HTML5', 'CSS3', 'SCSS', 'Ant Design', 'Tailwind', 'Express.js', 'Docker', 'Git', 'Nginx', 'REST API', 'MySQL', 'PostgreSQL'];
+  const skills = ['Node.js', 'Next.js', 'React.js', 'JS (ES6+)', 'TypeScript', 'Laravel', 'HTML5', 'CSS3', 'SCSS', 'Ant Design', 'Tailwind', 'Express.js', 'Docker', 'Git', 'Nginx', 'REST API & Microservices', 'MySQL', 'PostgreSQL'];
 
   return (
     <section style={{ padding: '8rem 5%', backgroundColor: '#000', color: '#fff', overflow: 'hidden' }}>
