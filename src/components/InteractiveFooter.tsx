@@ -5,10 +5,13 @@ import { motion } from 'framer-motion';
 import { Typography, Row, Col, Button } from 'antd';
 import { ArrowRightOutlined } from '@ant-design/icons';
 import Link from 'next/link';
+import { useLanguage } from '@/context/LanguageContext';
 
-const { Title, Paragraph } = Typography;
+const { Title } = Typography;
 
 export default function InteractiveFooter() {
+  const { t } = useLanguage();
+
   return (
     <footer id="contact" style={{ backgroundColor: '#111', color: '#fff', padding: '8rem 5% 4rem', overflow: 'hidden' }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
@@ -22,8 +25,8 @@ export default function InteractiveFooter() {
           <Row justify="space-between" align="middle" gutter={[32, 32]}>
             <Col xs={24} md={14}>
               <Title style={{ color: '#fff', fontSize: 'clamp(3rem, 6vw, 6rem)', fontWeight: 800, margin: 0, lineHeight: 1 }}>
-                MARI BEKERJA
-                <br /> SAMA.
+                {t.footer.titlePart1}
+                <br /> {t.footer.titlePart2}
               </Title>
             </Col>
             <Col xs={24} md={10} style={{ textAlign: 'right' }}>
@@ -35,7 +38,7 @@ export default function InteractiveFooter() {
                   icon={<ArrowRightOutlined />} 
                   style={{ height: '80px', padding: '0 4rem', fontSize: '1.25rem', backgroundColor: '#fff', color: '#111', border: 'none' }}
                 >
-                  Mulai Projek
+                  {t.footer.startProject}
                 </Button>
               </a>
             </Col>
@@ -51,7 +54,7 @@ export default function InteractiveFooter() {
             </div>
           </Col>
           <Col xs={24} md={12} style={{ textAlign: 'right' }}>
-            <p style={{ color: '#aaa', margin: 0 }}>© {new Date().getFullYear()} Ilham Nurrohman. All Rights Reserved.</p>
+            <p style={{ color: '#aaa', margin: 0 }}>© {new Date().getFullYear()} Ilham Nurrohman. {t.footer.rights}</p>
           </Col>
         </Row>
       </div>

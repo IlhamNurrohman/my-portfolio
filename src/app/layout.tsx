@@ -34,13 +34,15 @@ export const metadata: Metadata = {
   },
 };
 
+import { LanguageProvider } from '@/context/LanguageContext';
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="id">
       <head>
         <style>{`
           @media (pointer: fine) {
@@ -49,19 +51,21 @@ export default function RootLayout({
         `}</style>
       </head>
       <body>
-        <Navbar />
-        <CustomCursor />
-        <ScrollToTop />
-        <ConfigProvider
-          theme={{
-            token: {
-              colorPrimary: '#0052cc',
-              fontFamily: 'DM Sans, sans-serif',
-            },
-          }}
-        >
-          {children}
-        </ConfigProvider>
+        <LanguageProvider>
+          <Navbar />
+          <CustomCursor />
+          <ScrollToTop />
+          <ConfigProvider
+            theme={{
+              token: {
+                colorPrimary: '#0052cc',
+                fontFamily: 'DM Sans, sans-serif',
+              },
+            }}
+          >
+            {children}
+          </ConfigProvider>
+        </LanguageProvider>
       </body>
     </html>
   );
