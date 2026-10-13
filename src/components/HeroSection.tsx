@@ -19,16 +19,33 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease: 'easeOut' }}
         >
-          <Title level={1} style={{ fontSize: '4rem', fontWeight: 600, color: '#1a1a1a', marginBottom: '1rem', lineHeight: 1.1 }}>
-            {t.hero.firstName} <br /> <span style={{ color: '#0052cc' }}>{t.hero.lastName}</span>
+          <Title
+            level={1}
+            style={{
+              fontSize: '4rem',
+              fontWeight: 600,
+              color: 'var(--hero-title-color)',
+              marginBottom: '1rem',
+              lineHeight: 1.1,
+            }}
+          >
+            {t.hero.firstName} <br />{' '}
+            <span style={{ color: 'var(--primary-color)' }}>{t.hero.lastName}</span>
           </Title>
-          <Paragraph style={{ fontSize: '1.25rem', color: '#666', maxWidth: '500px', marginBottom: '2rem' }}>
+          <Paragraph
+            style={{
+              fontSize: '1.25rem',
+              color: 'var(--hero-subtitle)',
+              maxWidth: '500px',
+              marginBottom: '2rem',
+            }}
+          >
             {t.hero.bio}
           </Paragraph>
-          <Button 
-            type="primary" 
-            size="large" 
-            icon={<ArrowRightOutlined />} 
+          <Button
+            type="primary"
+            size="large"
+            icon={<ArrowRightOutlined />}
             style={{ height: '50px', padding: '0 30px', fontSize: '1.1rem', borderRadius: '25px' }}
             onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
           >
@@ -48,3 +65,4 @@ export default function HeroSection() {
     </section>
   );
 }
+

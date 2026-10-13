@@ -35,6 +35,7 @@ export const metadata: Metadata = {
 };
 
 import { LanguageProvider } from '@/context/LanguageContext';
+import { ThemeProvider } from '@/context/ThemeContext';
 
 export default function RootLayout({
   children,
@@ -51,21 +52,23 @@ export default function RootLayout({
         `}</style>
       </head>
       <body>
-        <LanguageProvider>
-          <Navbar />
-          <CustomCursor />
-          <ScrollToTop />
-          <ConfigProvider
-            theme={{
-              token: {
-                colorPrimary: '#0052cc',
-                fontFamily: 'DM Sans, sans-serif',
-              },
-            }}
-          >
-            {children}
-          </ConfigProvider>
-        </LanguageProvider>
+        <ThemeProvider>
+          <LanguageProvider>
+            <Navbar />
+            <CustomCursor />
+            <ScrollToTop />
+            <ConfigProvider
+              theme={{
+                token: {
+                  colorPrimary: '#0052cc',
+                  fontFamily: 'DM Sans, sans-serif',
+                },
+              }}
+            >
+              {children}
+            </ConfigProvider>
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

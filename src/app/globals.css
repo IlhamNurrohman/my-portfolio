@@ -1,9 +1,120 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap');
 
-:root {
+/* ===== Light Theme (default) ===== */
+:root,
+[data-theme='light'] {
   --primary-color: #0052cc;
+
+  /* Backgrounds */
   --bg-color: #f9f9f9;
-  --text-color: #333333;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-about: #000000;
+  --bg-footer: #111111;
+
+  /* Text */
+  --text-primary: #111111;
+  --text-secondary: #555555;
+  --text-muted: #888888;
+  --text-on-dark: #ffffff;
+
+  /* Borders */
+  --border-color: rgba(0, 0, 0, 0.08);
+  --border-light: #f0f0f0;
+  --border-gallery: #eaeaea;
+
+  /* Hero */
+  --hero-bg: linear-gradient(135deg, #ffffff 0%, #eef2f7 100%);
+  --hero-title-color: #1a1a1a;
+  --hero-subtitle: #666666;
+
+  /* Navbar */
+  --nav-logo: #111111;
+  --nav-pill-bg: rgba(0, 0, 0, 0.06);
+  --nav-pill-border: rgba(0, 0, 0, 0.08);
+  --nav-pill-inactive-text: #555555;
+  --nav-hamburger-bg: rgba(0, 0, 0, 0.06);
+  --nav-hamburger-icon: #111111;
+
+  /* Skill group */
+  --skill-group-bg: rgba(0, 0, 0, 0.03);
+  --skill-group-border: rgba(0, 0, 0, 0.08);
+  --skill-tag-bg: transparent;
+  --skill-tag-border: rgba(255, 255, 255, 0.2);
+  --skill-tag-text: #ffffff;
+  --skill-tag-hover-bg: #ffffff;
+  --skill-tag-hover-text: #000000;
+
+  /* Gallery other projects */
+  --other-item-border: #f0f0f0;
+  --other-item-name: #111111;
+  --other-item-role: #666666;
+
+  /* Shadows */
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+
+  /* Dark mode toggle btn */
+  --theme-toggle-bg: rgba(0, 0, 0, 0.06);
+  --theme-toggle-border: rgba(0, 0, 0, 0.08);
+  --theme-toggle-color: #111111;
+}
+
+/* ===== Dark Theme ===== */
+[data-theme='dark'] {
+  --primary-color: #4d8eff;
+
+  /* Backgrounds */
+  --bg-color: #0d0d0d;
+  --bg-secondary: #161616;
+  --bg-card: #1a1a1a;
+  --bg-about: #050505;
+  --bg-footer: #080808;
+
+  /* Text */
+  --text-primary: #f0f0f0;
+  --text-secondary: #aaaaaa;
+  --text-muted: #666666;
+  --text-on-dark: #f0f0f0;
+
+  /* Borders */
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-light: rgba(255, 255, 255, 0.08);
+  --border-gallery: rgba(255, 255, 255, 0.08);
+
+  /* Hero */
+  --hero-bg: linear-gradient(135deg, #0d0d0d 0%, #141827 100%);
+  --hero-title-color: #f0f0f0;
+  --hero-subtitle: #999999;
+
+  /* Navbar */
+  --nav-logo: #f0f0f0;
+  --nav-pill-bg: rgba(255, 255, 255, 0.08);
+  --nav-pill-border: rgba(255, 255, 255, 0.12);
+  --nav-pill-inactive-text: #aaaaaa;
+  --nav-hamburger-bg: rgba(255, 255, 255, 0.08);
+  --nav-hamburger-icon: #f0f0f0;
+
+  /* Skill group */
+  --skill-group-bg: rgba(255, 255, 255, 0.03);
+  --skill-group-border: rgba(255, 255, 255, 0.08);
+  --skill-tag-bg: transparent;
+  --skill-tag-border: rgba(255, 255, 255, 0.2);
+  --skill-tag-text: #ffffff;
+  --skill-tag-hover-bg: #ffffff;
+  --skill-tag-hover-text: #000000;
+
+  /* Gallery other projects */
+  --other-item-border: rgba(255, 255, 255, 0.08);
+  --other-item-name: #f0f0f0;
+  --other-item-role: #999999;
+
+  /* Shadows */
+  --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+
+  /* Dark mode toggle btn */
+  --theme-toggle-bg: rgba(255, 255, 255, 0.08);
+  --theme-toggle-border: rgba(255, 255, 255, 0.12);
+  --theme-toggle-color: #f0f0f0;
 }
 
 * {
@@ -19,8 +130,9 @@ body {
   font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
     Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
   background-color: var(--bg-color);
-  color: var(--text-color);
+  color: var(--text-primary);
   scroll-behavior: smooth;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 a {
@@ -34,17 +146,19 @@ a {
   align-items: center;
   justify-content: space-between;
   padding: 4rem 8vw;
-  background: linear-gradient(135deg, #ffffff 0%, #eef2f7 100%);
+  background: var(--hero-bg);
+  transition: background 0.3s ease;
 }
 
 .gallery-section {
   padding: 6rem 8vw;
-  background-color: #ffffff;
+  background-color: var(--bg-secondary);
+  transition: background-color 0.3s ease;
 }
 
 .footer {
   padding: 3rem 8vw;
-  background-color: #1a1a1a;
+  background-color: var(--bg-footer);
   color: #fff;
   text-align: center;
 }
@@ -52,4 +166,18 @@ a {
 /* AntD customizations */
 .ant-btn-primary {
   background-color: var(--primary-color) !important;
+}
+
+/* Ant Design dark mode card overrides */
+[data-theme='dark'] .ant-card {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme='dark'] .ant-card-meta-title {
+  color: var(--text-primary) !important;
+}
+
+[data-theme='dark'] .ant-timeline-item-content {
+  color: var(--text-primary) !important;
 }

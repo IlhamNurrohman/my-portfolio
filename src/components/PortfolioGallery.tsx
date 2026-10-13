@@ -33,10 +33,25 @@ export default function PortfolioGallery() {
         viewport={{ once: true, margin: '-100px' }}
         transition={{ duration: 0.8 }}
       >
-        <Title level={2} style={{ textAlign: 'center', marginBottom: '1rem', fontSize: '2.5rem' }}>
+        <Title
+          level={2}
+          style={{
+            textAlign: 'center',
+            marginBottom: '1rem',
+            fontSize: '2.5rem',
+            color: 'var(--text-primary)',
+          }}
+        >
           {t.gallery.title}
         </Title>
-        <Paragraph style={{ textAlign: 'center', color: '#888', marginBottom: '4rem', fontSize: '1.1rem' }}>
+        <Paragraph
+          style={{
+            textAlign: 'center',
+            color: 'var(--text-muted)',
+            marginBottom: '4rem',
+            fontSize: '1.1rem',
+          }}
+        >
           {t.gallery.subtitle}
         </Paragraph>
       </motion.div>
@@ -60,9 +75,11 @@ export default function PortfolioGallery() {
                     style={{
                       overflow: 'hidden',
                       borderRadius: '16px',
-                      border: 'none',
-                      boxShadow: '0 10px 30px rgba(0,0,0,0.05)',
+                      border: '1px solid var(--border-color)',
+                      boxShadow: 'var(--card-shadow)',
                       height: '100%',
+                      backgroundColor: 'var(--bg-card)',
+                      transition: 'background-color 0.3s ease, border-color 0.3s ease',
                     }}
                     cover={
                       <div
@@ -82,8 +99,16 @@ export default function PortfolioGallery() {
                     }
                   >
                     <Card.Meta
-                      title={<span style={{ fontSize: '1.25rem' }}>{projectData?.title || ''}</span>}
-                      description={<span style={{ color: '#0052cc', fontWeight: 600 }}>{projectData?.category || ''}</span>}
+                      title={
+                        <span style={{ fontSize: '1.25rem', color: 'var(--text-primary)' }}>
+                          {projectData?.title || ''}
+                        </span>
+                      }
+                      description={
+                        <span style={{ color: 'var(--primary-color)', fontWeight: 600 }}>
+                          {projectData?.category || ''}
+                        </span>
+                      }
                     />
                   </Card>
                 </motion.div>
@@ -104,7 +129,14 @@ export default function PortfolioGallery() {
               type="default"
               size="large"
               onClick={handleLoadMore}
-              style={{ padding: '0 3rem', height: '50px', borderRadius: '25px', fontSize: '1.1rem' }}
+              style={{
+                padding: '0 3rem',
+                height: '50px',
+                borderRadius: '25px',
+                fontSize: '1.1rem',
+                borderColor: 'var(--border-color)',
+                color: 'var(--text-primary)',
+              }}
             >
               {t.gallery.loadMore}
             </Button>
@@ -118,9 +150,21 @@ export default function PortfolioGallery() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-50px' }}
         transition={{ duration: 0.8 }}
-        style={{ marginTop: '8rem', borderTop: '1px solid #eaeaea', paddingTop: '4rem' }}
+        style={{
+          marginTop: '8rem',
+          borderTop: '1px solid var(--border-gallery)',
+          paddingTop: '4rem',
+        }}
       >
-        <Title level={3} style={{ textAlign: 'center', marginBottom: '3rem', fontSize: '2rem' }}>
+        <Title
+          level={3}
+          style={{
+            textAlign: 'center',
+            marginBottom: '3rem',
+            fontSize: '2rem',
+            color: 'var(--text-primary)',
+          }}
+        >
           {t.gallery.otherTitle}
         </Title>
         <div style={{ maxWidth: '800px', margin: '0 auto' }}>
@@ -134,15 +178,28 @@ export default function PortfolioGallery() {
                 justifyContent: 'space-between',
                 alignItems: 'center',
                 padding: '1.5rem 0',
-                borderBottom: '1px solid #f0f0f0',
+                borderBottom: '1px solid var(--other-item-border)',
                 gap: '1rem',
               }}
             >
               <div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 600, color: '#111' }}>{item.name}</div>
-                <div style={{ fontSize: '0.9rem', color: '#0052cc', fontWeight: 600, marginTop: '4px' }}>{item.client}</div>
+                <div style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--other-item-name)' }}>
+                  {item.name}
+                </div>
+                <div
+                  style={{
+                    fontSize: '0.9rem',
+                    color: 'var(--primary-color)',
+                    fontWeight: 600,
+                    marginTop: '4px',
+                  }}
+                >
+                  {item.client}
+                </div>
               </div>
-              <div style={{ fontSize: '1rem', color: '#666', textAlign: 'right' }}>{item.role}</div>
+              <div style={{ fontSize: '1rem', color: 'var(--other-item-role)', textAlign: 'right' }}>
+                {item.role}
+              </div>
             </motion.div>
           ))}
         </div>

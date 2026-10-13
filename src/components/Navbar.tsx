@@ -6,10 +6,12 @@ import Link from 'next/link';
 import { MenuOutlined, CloseOutlined } from '@ant-design/icons';
 import { Button } from 'antd';
 import { useLanguage } from '@/context/LanguageContext';
+import { useTheme } from '@/context/ThemeContext';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const { locale, setLocale, t } = useLanguage();
+  const { isDark, toggleTheme } = useTheme();
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
@@ -17,19 +19,13 @@ export default function Navbar() {
     closed: {
       opacity: 0,
       y: '-100%',
-      transition: {
-        duration: 0.5,
-        ease: 'easeInOut',
-      }
+      transition: { duration: 0.5, ease: 'easeInOut' },
     },
     open: {
       opacity: 1,
       y: 0,
-      transition: {
-        duration: 0.5,
-        ease: 'easeInOut',
-      }
-    }
+      transition: { duration: 0.5, ease: 'easeInOut' },
+    },
   };
 
   const linkVariants: Variants = {
@@ -37,12 +33,8 @@ export default function Navbar() {
     open: (i: number) => ({
       opacity: 1,
       y: 0,
-      transition: {
-        delay: 0.2 + i * 0.1,
-        duration: 0.5,
-        ease: 'easeOut',
-      }
-    })
+      transition: { delay: 0.2 + i * 0.1, duration: 0.5, ease: 'easeOut' },
+    }),
   };
 
   const navLinks = [
@@ -51,36 +43,54 @@ export default function Navbar() {
     { name: t.nav.contact, href: '#contact' },
   ];
 
+  // Colors that adapt based on menu open state and theme
+  const logoColor = isOpen ? '#fff' : 'var(--nav-logo)';
+  const pillBg = isOpen ? 'rgba(255,255,255,0.12)' : 'var(--nav-pill-bg)';
+  const pillBorder = isOpen ? '1px solid rgba(255,255,255,0.2)' : `1px solid var(--nav-pill-border)`;
+  const inactiveTextColor = isOpen ? '#bbb' : 'var(--nav-pill-inactive-text)';
+  const hamburgerBg = isOpen ? '#fff' : 'var(--nav-hamburger-bg)';
+  const hamburgerIconColor = isOpen ? '#111' : 'var(--nav-hamburger-icon)';
+
   return (
     <>
       {/* Top Navbar */}
-      <nav style={{ 
-        position: isOpen ? 'fixed' : 'absolute', 
-        top: 0, 
-        left: 0, 
-        width: '100%', 
-        padding: '2rem 5%', 
-        display: 'flex', 
-        justifyContent: 'space-between', 
-        alignItems: 'center', 
-        zIndex: 1001 
-      }}>
+      <nav
+        style={{
+          position: isOpen ? 'fixed' : 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          padding: '2rem 5%',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          zIndex: 1001,
+        }}
+      >
         <Link href="/" style={{ textDecoration: 'none' }}>
-          <div style={{ fontSize: '1.25rem', fontWeight: 800, letterSpacing: '4px', color: isOpen ? '#fff' : '#111' }}>
+          <div
+            style={{
+              fontSize: '1.25rem',
+              fontWeight: 800,
+              letterSpacing: '4px',
+              color: logoColor,
+              transition: 'color 0.3s ease',
+            }}
+          >
             ILHAM NURROHMAN
           </div>
         </Link>
-        
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
           {/* Language Switcher Pill */}
-          <div 
+          <div
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               padding: '3px',
               borderRadius: '24px',
-              backgroundColor: isOpen ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.06)',
-              border: isOpen ? '1px solid rgba(255,255,255,0.2)' : '1px solid rgba(0,0,0,0.08)',
+              backgroundColor: pillBg,
+              border: pillBorder,
               backdropFilter: 'blur(8px)',
               transition: 'background-color 0.3s ease',
             }}
@@ -97,7 +107,7 @@ export default function Navbar() {
                 fontWeight: 700,
                 letterSpacing: '1px',
                 backgroundColor: locale === 'id' ? '#0052cc' : 'transparent',
-                color: locale === 'id' ? '#fff' : (isOpen ? '#bbb' : '#555'),
+                color: locale === 'id' ? '#fff' : inactiveTextColor,
                 transition: 'all 0.25s ease',
               }}
               title="Bahasa Indonesia"
@@ -116,7 +126,7 @@ export default function Navbar() {
                 fontWeight: 700,
                 letterSpacing: '1px',
                 backgroundColor: locale === 'en' ? '#0052cc' : 'transparent',
-                color: locale === 'en' ? '#fff' : (isOpen ? '#bbb' : '#555'),
+                color: locale === 'en' ? '#fff' : inactiveTextColor,
                 transition: 'all 0.25s ease',
               }}
               title="English"
@@ -125,19 +135,58 @@ export default function Navbar() {
             </button>
           </div>
 
+          {/* Dark / Light Mode Toggle */}
+          <motion.button
+            type="button"
+            onClick={toggleTheme}
+            whileTap={{ scale: 0.9 }}
+            title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: '40px',
+              height: '40px',
+              borderRadius: '50%',
+              border: `1px solid ${isOpen ? 'rgba(255,255,255,0.2)' : 'var(--nav-pill-border)'}`,
+              backgroundColor: isOpen ? 'rgba(255,255,255,0.12)' : 'var(--theme-toggle-bg)',
+              cursor: 'pointer',
+              fontSize: '1.1rem',
+              transition: 'background-color 0.3s ease, border-color 0.3s ease',
+              flexShrink: 0,
+            }}
+            id="theme-toggle-btn"
+          >
+            <motion.span
+              key={isDark ? 'moon' : 'sun'}
+              initial={{ rotate: -90, opacity: 0 }}
+              animate={{ rotate: 0, opacity: 1 }}
+              exit={{ rotate: 90, opacity: 0 }}
+              transition={{ duration: 0.25 }}
+            >
+              {isDark ? '☀️' : '🌙'}
+            </motion.span>
+          </motion.button>
+
           {/* Hamburger / Close Menu Button */}
-          <Button 
-            type="text" 
-            icon={isOpen ? <CloseOutlined style={{ fontSize: '1.2rem', color: '#111' }} /> : <MenuOutlined style={{ fontSize: '1.4rem', color: '#111' }} />} 
+          <Button
+            type="text"
+            icon={
+              isOpen ? (
+                <CloseOutlined style={{ fontSize: '1.2rem', color: hamburgerIconColor }} />
+              ) : (
+                <MenuOutlined style={{ fontSize: '1.4rem', color: hamburgerIconColor }} />
+              )
+            }
             onClick={toggleMenu}
             aria-label="Toggle Navigation Menu"
-            style={{ 
-              display: 'flex', 
-              alignItems: 'center', 
+            style={{
+              display: 'flex',
+              alignItems: 'center',
               justifyContent: 'center',
               width: '46px',
               height: '46px',
-              backgroundColor: isOpen ? '#fff' : 'rgba(0,0,0,0.06)',
+              backgroundColor: hamburgerBg,
               borderRadius: '8px',
               border: 'none',
               transition: 'background-color 0.2s ease',
@@ -171,16 +220,17 @@ export default function Navbar() {
               {navLinks.map((link, i) => (
                 <motion.div custom={i} variants={linkVariants} key={link.href + link.name}>
                   <Link href={link.href} onClick={toggleMenu} style={{ textDecoration: 'none' }}>
-                    <span style={{ 
-                      fontSize: 'clamp(2.5rem, 5vw, 4rem)', 
-                      fontWeight: 300, 
-                      color: '#fff', 
-                      letterSpacing: '2px',
-                      textTransform: 'uppercase',
-                      transition: 'color 0.3s'
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = '#0052cc')}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = '#fff')}
+                    <span
+                      style={{
+                        fontSize: 'clamp(2.5rem, 5vw, 4rem)',
+                        fontWeight: 300,
+                        color: '#fff',
+                        letterSpacing: '2px',
+                        textTransform: 'uppercase',
+                        transition: 'color 0.3s',
+                      }}
+                      onMouseEnter={(e) => (e.currentTarget.style.color = '#0052cc')}
+                      onMouseLeave={(e) => (e.currentTarget.style.color = '#fff')}
                     >
                       {link.name}
                     </span>
@@ -189,10 +239,10 @@ export default function Navbar() {
               ))}
             </div>
 
-            <motion.div 
-              custom={navLinks.length} 
+            <motion.div
+              custom={navLinks.length}
               variants={linkVariants}
-              style={{ 
+              style={{
                 marginTop: 'auto',
                 display: 'flex',
                 justifyContent: 'space-between',
@@ -203,27 +253,34 @@ export default function Navbar() {
                 paddingTop: '2rem',
               }}
             >
-              <a 
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=ilhamnurrohman74@gmail.com" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                onClick={toggleMenu} 
-                style={{ 
-                  textDecoration: 'none', 
-                  display: 'inline-flex', 
-                  alignItems: 'center', 
-                  gap: '1rem', 
-                  color: '#fff', 
-                  fontSize: '1.25rem', 
-                  fontWeight: 500 
+              <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=ilhamnurrohman74@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={toggleMenu}
+                style={{
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '1rem',
+                  color: '#fff',
+                  fontSize: '1.25rem',
+                  fontWeight: 500,
                 }}
               >
                 {t.nav.startProject} <span style={{ color: '#0052cc' }}>→</span>
               </a>
 
-              {/* Language selection in drawer */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-                <span style={{ color: '#777', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '1px' }}>
+              {/* Language + Theme selection in drawer */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+                <span
+                  style={{
+                    color: '#777',
+                    fontSize: '0.85rem',
+                    textTransform: 'uppercase',
+                    letterSpacing: '1px',
+                  }}
+                >
                   {t.nav.languageLabel}:
                 </span>
                 <button
@@ -259,6 +316,28 @@ export default function Navbar() {
                   }}
                 >
                   🇬🇧 English
+                </button>
+
+                {/* Theme toggle in drawer */}
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  style={{
+                    backgroundColor: 'rgba(255,255,255,0.08)',
+                    color: '#fff',
+                    border: '1px solid rgba(255,255,255,0.15)',
+                    padding: '8px 16px',
+                    borderRadius: '20px',
+                    cursor: 'pointer',
+                    fontSize: '0.85rem',
+                    fontWeight: 600,
+                    transition: 'all 0.2s',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                  }}
+                >
+                  {isDark ? '☀️ Light' : '🌙 Dark'}
                 </button>
               </div>
             </motion.div>

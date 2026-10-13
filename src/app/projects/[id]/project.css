@@ -1,8 +1,9 @@
 .project-page {
-  background-color: #ffffff;
-  color: #1a1a1a;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
   min-height: 100vh;
   overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
   /* margin-top: 20px; */
 }
 
@@ -81,7 +82,8 @@
 }
 
 .content-section.bg-light {
-  background-color: #f8f9fa;
+  background-color: var(--bg-color);
+  transition: background-color 0.3s ease;
 }
 
 .container {
@@ -99,7 +101,7 @@
   font-size: 0.75rem;
   letter-spacing: 4px;
   text-transform: uppercase;
-  color: #888;
+  color: var(--text-muted);
   margin-bottom: 1.5rem;
   font-weight: 700;
 }
@@ -108,7 +110,7 @@
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 800;
   margin-bottom: 1.5rem;
-  color: #333;
+  color: var(--text-primary);
   letter-spacing: 2px;
   line-height: 1.2;
   text-transform: uppercase;
@@ -117,7 +119,7 @@
 .section-paragraph {
   font-size: 1.15rem !important;
   line-height: 1.8 !important;
-  color: #666666 !important;
+  color: var(--text-secondary) !important;
   font-weight: 400 !important;
 }
 
