@@ -23,7 +23,7 @@ export const translations = {
     },
     hero: {
       firstName: 'Ilham',
-      lastName: 'Nurrrr.',
+      lastName: 'Nurrohman.',
       bio: 'Fullstack Web Developer dengan pengalaman 4+ tahun dalam merancang, mengoptimalkan, dan mengelola aplikasi web berskala enterprise.',
       viewProjects: 'Lihat Projek',
     },
