@@ -2,208 +2,148 @@
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Typography, Card, Row, Col, Button } from 'antd';
 import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
-
-const { Title, Paragraph } = Typography;
-
-const galleryItems = [
-  { id: 1, color: '#004d33', image: 'url(/img/collection-system/collection-system-login.png)' },
-  { id: 2, color: '#005b66', image: 'url(/img/digital-funding/login.png)' },
-  { id: 3, color: '#0c2b5e', image: 'url(/img/sam/login.png)' },
-  { id: 4, color: '#5c0011', image: 'url(/img/silos/login.png)' },
-  { id: 5, color: '#002c8c', image: 'url(/img/bsmr/login.png)' },
-  { id: 6, color: '#00474f', image: 'url(/img/ajj/list.png)' },
-];
+import { withBasePath } from '@/lib/site-paths';
+import './PortfolioGallery.css';
 
 export default function PortfolioGallery() {
   const { t } = useLanguage();
   const [visibleCount, setVisibleCount] = useState(4);
+  const galleryItems = Object.entries(t.projects);
 
   const handleLoadMore = () => {
-    setVisibleCount((prev) => prev + 4);
+    setVisibleCount((previous) => Math.min(previous + 4, galleryItems.length));
+  };
+
+  const handleCardPointerMove = (event: React.PointerEvent<HTMLAnchorElement>) => {
+    if (event.pointerType !== 'mouse') return;
+
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    event.currentTarget.style.setProperty('--tilt-x', `${(-y * 3.2).toFixed(2)}deg`);
+    event.currentTarget.style.setProperty('--tilt-y', `${(x * 4.2).toFixed(2)}deg`);
+  };
+
+  const handleCardPointerLeave = (event: React.PointerEvent<HTMLAnchorElement>) => {
+    event.currentTarget.style.setProperty('--tilt-x', '0deg');
+    event.currentTarget.style.setProperty('--tilt-y', '0deg');
   };
 
   return (
-    <section id="projects" className="gallery-section">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
+    <section id="projects" className="work-section">
+      <motion.header
+        className="work-header"
+        initial={{ opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-100px' }}
-        transition={{ duration: 0.8 }}
+        viewport={{ once: true, margin: '-80px' }}
+        transition={{ duration: 0.7 }}
       >
-        <Title
-          level={2}
-          style={{
-            textAlign: 'center',
-            marginBottom: '1rem',
-            fontSize: '2.5rem',
-            color: 'var(--text-primary)',
-          }}
-        >
-          {t.gallery.title}
-        </Title>
-        <Paragraph
-          style={{
-            textAlign: 'center',
-            color: 'var(--text-muted)',
-            marginBottom: '4rem',
-            fontSize: '1.1rem',
-          }}
-        >
-          {t.gallery.subtitle}
-        </Paragraph>
-      </motion.div>
+        <div className="work-heading-copy">
+          <div className="work-eyebrow"><span />{t.gallery.sectionLabel}</div>
+          <h2 className="work-title">{t.gallery.title}<span>.</span></h2>
+          <p className="work-subtitle">{t.gallery.subtitle}</p>
+        </div>
+        <div className="work-count" aria-label={`${galleryItems.length} ${t.gallery.projectCountLabel}`}>
+          <span>{String(galleryItems.length).padStart(2, '0')}</span>
+          <span>{t.gallery.projectCountLabel}</span>
+        </div>
+      </motion.header>
 
-      <Row gutter={[32, 32]}>
-        {galleryItems.slice(0, visibleCount).map((item, index) => {
-          const projectData = t.projects[String(item.id)];
+      <div className="work-grid">
+        {galleryItems.slice(0, visibleCount).map(([id, project], index) => {
+          const isWide = index % 4 === 0 || index % 4 === 3;
+
           return (
-            <Col xs={24} md={12} key={item.id}>
-              <Link href={`/projects/${item.id}`} style={{ textDecoration: 'none' }}>
-                <motion.div
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-50px' }}
-                  transition={{ duration: 0.6, delay: (index % 4) * 0.1 }}
-                  whileHover={{ y: -10 }}
-                  style={{ cursor: 'pointer', height: '100%' }}
-                >
-                  <Card
-                    hoverable
-                    style={{
-                      overflow: 'hidden',
-                      borderRadius: '16px',
-                      border: '1px solid var(--border-color)',
-                      boxShadow: 'var(--card-shadow)',
-                      height: '100%',
-                      backgroundColor: 'var(--bg-card)',
-                      transition: 'background-color 0.3s ease, border-color 0.3s ease',
-                    }}
-                    cover={
-                      <div
-                        style={{
-                          height: '300px',
-                          backgroundColor: item.color,
-                          backgroundImage: item.image,
-                          backgroundSize: 'cover',
-                          backgroundPosition: 'center',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                        }}
-                      >
-                        <div style={{ width: '100%', height: '100%', backgroundColor: 'rgba(0,0,0,0.1)' }} />
-                      </div>
-                    }
-                  >
-                    <Card.Meta
-                      title={
-                        <span style={{ fontSize: '1.25rem', color: 'var(--text-primary)' }}>
-                          {projectData?.title || ''}
-                        </span>
-                      }
-                      description={
-                        <span style={{ color: 'var(--primary-color)', fontWeight: 600 }}>
-                          {projectData?.category || ''}
-                        </span>
-                      }
-                    />
-                  </Card>
-                </motion.div>
-              </Link>
-            </Col>
+            <Link
+              className={`work-card${isWide ? ' work-card-wide' : ''}`}
+              href={`/projects/${id}`}
+              key={id}
+              aria-label={`${t.gallery.viewProject}: ${project.title}`}
+              onPointerMove={handleCardPointerMove}
+              onPointerLeave={handleCardPointerLeave}
+            >
+              <div
+                className="work-card-image"
+                aria-hidden="true"
+                style={{ backgroundColor: project.heroColor, backgroundImage: `url(${withBasePath(project.coverImage)})` }}
+              />
+              <div className="work-card-shade" aria-hidden="true" />
+              <motion.div
+                className="work-card-content"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.55, delay: (index % 2) * 0.08 }}
+              >
+                <div className="work-card-topline">
+                  <span>{String(index + 1).padStart(2, '0')} / {t.gallery.projectLabel}</span>
+                  <span className="work-card-arrow" aria-hidden="true">↗</span>
+                </div>
+                <div className="work-card-caption">
+                  <p className="work-card-category">{project.category}</p>
+                  <h3>{project.title}</h3>
+                  <span className="work-card-cta">{t.gallery.viewProject}<span aria-hidden="true">↗</span></span>
+                </div>
+              </motion.div>
+            </Link>
           );
         })}
-      </Row>
+      </div>
 
       {visibleCount < galleryItems.length && (
-        <div style={{ display: 'flex', justifyContent: 'center', marginTop: '4rem' }}>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
-          >
-            <Button
-              type="default"
-              size="large"
-              onClick={handleLoadMore}
-              style={{
-                padding: '0 3rem',
-                height: '50px',
-                borderRadius: '25px',
-                fontSize: '1.1rem',
-                borderColor: 'var(--border-color)',
-                color: 'var(--text-primary)',
-              }}
-            >
-              {t.gallery.loadMore}
-            </Button>
-          </motion.div>
-        </div>
+        <motion.button
+          className="work-load-more"
+          type="button"
+          onClick={handleLoadMore}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          whileHover={{ y: -3 }}
+          whileTap={{ scale: 0.97 }}
+        >
+          <span>{t.gallery.loadMore}</span>
+          <span className="load-more-arrow" aria-hidden="true">↓</span>
+        </motion.button>
       )}
 
-      {/* Other Notable Contributions Section */}
-      <motion.div
+      <motion.section
+        className="contributions-section"
+        aria-labelledby="contributions-title"
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-50px' }}
-        transition={{ duration: 0.8 }}
-        style={{
-          marginTop: '8rem',
-          borderTop: '1px solid var(--border-gallery)',
-          paddingTop: '4rem',
-        }}
+        viewport={{ once: true, margin: '-80px' }}
+        transition={{ duration: 0.7 }}
       >
-        <Title
-          level={3}
-          style={{
-            textAlign: 'center',
-            marginBottom: '3rem',
-            fontSize: '2rem',
-            color: 'var(--text-primary)',
-          }}
-        >
-          {t.gallery.otherTitle}
-        </Title>
-        <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+        <div className="contributions-heading">
+          <div>
+            <div className="work-eyebrow"><span />{t.gallery.contributionLabel}</div>
+            <h2 id="contributions-title">{t.gallery.otherTitle}<span>.</span></h2>
+          </div>
+          <span className="contributions-count">
+            {String(t.gallery.otherProjects.length).padStart(2, '0')} {t.gallery.contributionCountLabel}
+          </span>
+        </div>
+
+        <div className="contributions-grid">
           {t.gallery.otherProjects.map((item, index) => (
-            <motion.div
-              key={index}
-              whileHover={{ x: 10 }}
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                padding: '1.5rem 0',
-                borderBottom: '1px solid var(--other-item-border)',
-                gap: '1rem',
-              }}
+            <motion.article
+              className="contribution-item"
+              key={`${item.name}-${item.client}`}
+              whileHover={{ x: 5 }}
+              transition={{ duration: 0.2 }}
             >
-              <div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 600, color: 'var(--other-item-name)' }}>
-                  {item.name}
-                </div>
-                <div
-                  style={{
-                    fontSize: '0.9rem',
-                    color: 'var(--primary-color)',
-                    fontWeight: 600,
-                    marginTop: '4px',
-                  }}
-                >
-                  {item.client}
-                </div>
+              <span className="contribution-number">{String(index + 1).padStart(2, '0')}</span>
+              <div className="contribution-main">
+                <h3>{item.name}</h3>
+                <span>{item.client}</span>
               </div>
-              <div style={{ fontSize: '1rem', color: 'var(--other-item-role)', textAlign: 'right' }}>
-                {item.role}
-              </div>
-            </motion.div>
+              <p>{item.role}</p>
+              <span className="contribution-mark" aria-hidden="true">↗</span>
+            </motion.article>
           ))}
         </div>
-      </motion.div>
+      </motion.section>
     </section>
   );
 }

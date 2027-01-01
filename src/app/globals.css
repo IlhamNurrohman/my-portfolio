@@ -73,7 +73,7 @@
   /* Text */
   --text-primary: #f0f0f0;
   --text-secondary: #aaaaaa;
-  --text-muted: #666666;
+  --text-muted: #9299a6;
   --text-on-dark: #f0f0f0;
 
   /* Borders */
@@ -150,10 +150,187 @@ a {
   transition: background 0.3s ease;
 }
 
+.home-hero {
+  min-height: min(100svh, 1000px);
+  flex-wrap: wrap;
+  align-content: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  overflow: hidden;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 400px;
+}
+
+.hero-name {
+  margin-bottom: 1rem !important;
+  color: var(--hero-title-color) !important;
+  font-size: clamp(3.25rem, 7vw, 6.4rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.065em;
+  line-height: 1.02 !important;
+}
+
+.hero-name span {
+  color: var(--primary-color);
+}
+
+.hero-bio {
+  max-width: 500px;
+  margin-bottom: 2rem !important;
+  color: var(--hero-subtitle) !important;
+  font-size: clamp(1rem, 1.5vw, 1.25rem) !important;
+  line-height: 1.7 !important;
+}
+
+.hero-project-button {
+  height: 50px;
+  padding-inline: 30px;
+  border-radius: 25px;
+  font-size: 1rem;
+}
+
+.hero-visual {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 400px;
+  justify-content: center;
+  min-width: 0;
+}
+
+.hero-lens-entry {
+  width: 100%;
+  max-width: 560px;
+}
+
+.three-lens {
+  width: min(42vw, 540px);
+  min-width: 320px;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  filter: drop-shadow(0 32px 45px rgba(0, 0, 0, 0.16));
+}
+
+.three-lens canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: pan-y;
+}
+
 .gallery-section {
   padding: 6rem 8vw;
   background-color: var(--bg-secondary);
   transition: background-color 0.3s ease;
+}
+
+.career-section {
+  max-width: 1200px;
+  margin: 8rem auto 0;
+}
+
+.career-heading {
+  color: #fff !important;
+  font-size: 2.5rem !important;
+  margin-bottom: 4rem !important;
+  text-align: center;
+}
+
+.career-timeline-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.career-company {
+  color: #888;
+  font-weight: 400;
+}
+
+.career-company::before {
+  content: '| ';
+}
+
+@media (hover: none), (pointer: coarse) {
+  .site-custom-cursor {
+    display: none !important;
+  }
+}
+
+.career-client-work {
+  margin-top: 1rem;
+  text-align: left;
+}
+
+.career-client-work h4 {
+  margin: 0 0 0.35rem;
+  color: #ddd;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.career-client-work ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: #aaa;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.education-section {
+  max-width: 864px;
+  margin: 6rem auto 0;
+  padding: 0 2rem;
+}
+
+.education-heading {
+  margin-bottom: 2rem !important;
+  color: #fff !important;
+  font-size: 2rem !important;
+  font-weight: 750 !important;
+}
+
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.education-card {
+  min-width: 0;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.education-card-period {
+  display: inline-block;
+  margin-bottom: 0.85rem;
+  color: var(--primary-color);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.education-card h3 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.education-card p {
+  margin: 0.45rem 0 0;
+  color: #aaa;
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.5;
 }
 
 .footer {
@@ -168,6 +345,18 @@ a {
   background-color: var(--primary-color) !important;
 }
 
+.ant-btn-default {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.ant-btn-default:hover {
+  background-color: var(--bg-secondary) !important;
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+}
+
 /* Ant Design dark mode card overrides */
 [data-theme='dark'] .ant-card {
   background-color: var(--bg-card) !important;
@@ -180,4 +369,100 @@ a {
 
 [data-theme='dark'] .ant-timeline-item-content {
   color: var(--text-primary) !important;
+}
+
+@media (max-width: 768px) {
+  .home-hero {
+    min-height: 100svh;
+    gap: 0.5rem;
+    padding: 7rem 7vw 4rem;
+  }
+
+  .hero-copy,
+  .hero-visual {
+    flex-basis: 100%;
+  }
+
+  .hero-name {
+    font-size: clamp(3.2rem, 12vw, 5rem) !important;
+  }
+
+  .hero-visual {
+    margin-top: -1rem;
+  }
+
+  .three-lens {
+    width: min(72vw, 390px);
+    min-width: 0;
+  }
+
+  .career-section {
+    margin-top: 5rem;
+    padding: 0 1.25rem;
+  }
+
+  .career-heading {
+    font-size: clamp(2rem, 8vw, 2.5rem) !important;
+    margin-bottom: 2.5rem !important;
+  }
+
+  .career-timeline-container {
+    padding: 0;
+  }
+
+  .education-section {
+    margin-top: 4rem;
+    padding: 0;
+  }
+
+  .education-heading {
+    margin-bottom: 1.5rem !important;
+    font-size: 1.65rem !important;
+  }
+
+  .education-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .education-card {
+    padding: 1.1rem 1.15rem;
+  }
+
+  .career-timeline.ant-timeline.ant-timeline-alternate .ant-timeline-item-tail {
+    inset-inline-start: 4px;
+  }
+
+  .career-timeline.ant-timeline.ant-timeline-alternate .ant-timeline-item-head {
+    inset-inline-start: 0;
+  }
+
+  .career-timeline.ant-timeline.ant-timeline-alternate
+    .ant-timeline-item-left > .ant-timeline-item-content,
+  .career-timeline.ant-timeline.ant-timeline-alternate
+    .ant-timeline-item-right > .ant-timeline-item-content {
+    inset-inline-start: 0;
+    width: auto;
+    margin-inline-start: 28px;
+    text-align: left;
+  }
+
+  .career-timeline h3 {
+    font-size: 1.1rem !important;
+    line-height: 1.5;
+  }
+
+  .career-company {
+    display: block;
+  }
+
+  .career-company::before {
+    content: '';
+  }
+
+  .career-timeline ul {
+    padding-left: 1.1rem !important;
+    font-size: 0.95rem !important;
+    line-height: 1.65 !important;
+  }
 }

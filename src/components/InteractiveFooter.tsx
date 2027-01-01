@@ -52,9 +52,7 @@ export default function InteractiveFooter() {
             </Col>
             <Col xs={24} md={10} style={{ textAlign: 'right' }}>
               <a
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=ilhamnurrohman74@gmail.com"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="mailto:ilhamnurrohman74@gmail.com"
               >
                 <Button
                   type="primary"
@@ -93,7 +91,12 @@ export default function InteractiveFooter() {
               >
                 LinkedIn
               </Link>
-              <Link href="tel:+6281211654947" style={{ color: '#aaa', textDecoration: 'none' }}>
+              <Link
+                href="https://wa.me/6281211654947"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: '#aaa', textDecoration: 'none' }}
+              >
                 +62 812 1165 4947
               </Link>
             </div>

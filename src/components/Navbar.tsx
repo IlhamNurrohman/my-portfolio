@@ -3,12 +3,14 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence, Variants } from 'framer-motion';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { MenuOutlined, CloseOutlined } from '@ant-design/icons';
 import { Button } from 'antd';
 import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const { locale, setLocale, t } = useLanguage();
   const { isDark, toggleTheme } = useTheme();
@@ -51,10 +53,13 @@ export default function Navbar() {
   const hamburgerBg = isOpen ? '#fff' : 'var(--nav-hamburger-bg)';
   const hamburgerIconColor = isOpen ? '#111' : 'var(--nav-hamburger-icon)';
 
+  if (pathname.startsWith('/resume')) return null;
+
   return (
     <>
       {/* Top Navbar */}
       <nav
+        className="portfolio-navbar"
         style={{
           position: isOpen ? 'fixed' : 'absolute',
           top: 0,
@@ -254,9 +259,7 @@ export default function Navbar() {
               }}
             >
               <a
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=ilhamnurrohman74@gmail.com"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="mailto:ilhamnurrohman74@gmail.com"
                 onClick={toggleMenu}
                 style={{
                   textDecoration: 'none',

@@ -3,44 +3,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Typography, Row, Col, Button, Timeline } from 'antd';
-import { DownloadOutlined } from '@ant-design/icons';
+import { FilePdfOutlined } from '@ant-design/icons';
 import { useLanguage } from '@/context/LanguageContext';
+import { skillGroups } from '@/data/skills';
+import { withBasePath } from '@/lib/site-paths';
 
 const { Title, Paragraph } = Typography;
-
-interface SkillGroup {
-  category: string;
-  icon: string;
-  accent: string;
-  skills: string[];
-}
-
-const skillGroups: SkillGroup[] = [
-  {
-    category: 'Frontend',
-    icon: '🎨',
-    accent: '#0052cc',
-    skills: ['React.js', 'Next.js', 'Laravel', 'TypeScript', 'JS (ES6+)', 'HTML5', 'CSS3', 'SCSS', 'Ant Design', 'Tailwind'],
-  },
-  {
-    category: 'Backend',
-    icon: '⚙️',
-    accent: '#007a5e',
-    skills: ['Laravel', 'Node.js', 'Express.js', 'REST API', 'Microservices'],
-  },
-  {
-    category: 'DevOps',
-    icon: '🚀',
-    accent: '#6b3fa0',
-    skills: ['Docker', 'Nginx', 'Git', 'Linux', 'CI/CD'],
-  },
-  {
-    category: 'Database',
-    icon: '🗄️',
-    accent: '#b5580e',
-    skills: ['MySQL', 'PostgreSQL'],
-  },
-];
 
 export default function AboutSection() {
   const { t } = useLanguage();
@@ -81,14 +49,14 @@ export default function AboutSection() {
                 {t.about.description}
               </Paragraph>
               <a
-                href="https://drive.google.com/file/d/1IwSy69DDM4jGTfeK_coNsIubByPAnRBD/view?usp=sharing"
+                href={withBasePath('/resume')}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <Button
                   type="primary"
                   size="large"
-                  icon={<DownloadOutlined />}
+                  icon={<FilePdfOutlined />}
                   style={{
                     borderRadius: '25px',
                     padding: '0 30px',
@@ -188,16 +156,17 @@ export default function AboutSection() {
       </div>
 
       {/* Experience Timeline */}
-      <div style={{ maxWidth: '1200px', margin: '8rem auto 0' }}>
+      <div className="career-section">
         <Title
           level={2}
-          style={{ color: '#fff', fontSize: '2.5rem', marginBottom: '4rem', textAlign: 'center' }}
+          className="career-heading"
         >
           {t.about.careerTitle}
         </Title>
-        <div style={{ maxWidth: '800px', margin: '0 auto', padding: '0 2rem' }}>
+        <div className="career-timeline-container">
           <Timeline
             mode="alternate"
+            className="career-timeline"
             items={t.about.timeline.map((item) => ({
               color: item.color,
               content: (
@@ -208,7 +177,7 @@ export default function AboutSection() {
                 >
                   <h3 style={{ color: '#fff', fontSize: '1.25rem', margin: '0 0 8px 0' }}>
                     {item.role}{' '}
-                    <span style={{ color: '#888', fontWeight: 400 }}>| {item.company}</span>
+                    <span className="career-company">{item.company}</span>
                   </h3>
                   <p
                     style={{
@@ -238,6 +207,16 @@ export default function AboutSection() {
                       <li key={pIdx}>{pt}</li>
                     ))}
                   </ul>
+                  {item.company === 'PT. Bayu Sinergi Solusi' && (
+                    <div className="career-client-work">
+                      <h4>{t.resume.clientWorkLabel}</h4>
+                      <ul>
+                        {t.resume.clientCollaborationPoints.map((point) => (
+                          <li key={point}>{point}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </motion.div>
               ),
             }))}
@@ -245,8 +224,30 @@ export default function AboutSection() {
         </div>
       </div>
 
+      <div className="education-section">
+        <Title level={2} className="education-heading">
+          {t.resume.education}
+        </Title>
+        <div className="education-grid">
+          {t.resume.educationItems.map((item, index) => (
+            <motion.article
+              className="education-card"
+              key={item.program}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
+            >
+              <span className="education-card-period">{item.period}</span>
+              <h3>{item.program}</h3>
+              <p>{item.institution}</p>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+
       {/* Marquee */}
-      <div
+      {/* <div
         style={{
           marginTop: '8rem',
           overflow: 'hidden',
@@ -269,7 +270,7 @@ export default function AboutSection() {
         >
           {t.about.marquee}
         </motion.div>
-      </div>
+      </div> */}
     </section>
   );
 }

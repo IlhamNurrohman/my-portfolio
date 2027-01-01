@@ -2,17 +2,21 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { usePathname } from 'next/navigation';
 
 export default function CustomCursor() {
+  const pathname = usePathname();
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
 
   useEffect(() => {
-    const updateMousePosition = (e: MouseEvent) => {
+    if (pathname.startsWith('/resume')) return;
+
+    const updatePointerPosition = (e: PointerEvent) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
     };
 
-    const handleMouseOver = (e: MouseEvent) => {
+    const handlePointerOver = (e: PointerEvent) => {
       const target = e.target as HTMLElement;
       if (
         target.tagName.toLowerCase() === 'a' ||
@@ -27,19 +31,22 @@ export default function CustomCursor() {
       }
     };
 
-    window.addEventListener('mousemove', updateMousePosition);
-    window.addEventListener('mouseover', handleMouseOver);
+    window.addEventListener('pointermove', updatePointerPosition);
+    window.addEventListener('pointerover', handlePointerOver);
 
     return () => {
-      window.removeEventListener('mousemove', updateMousePosition);
-      window.removeEventListener('mouseover', handleMouseOver);
+      window.removeEventListener('pointermove', updatePointerPosition);
+      window.removeEventListener('pointerover', handlePointerOver);
     };
-  }, []);
+  }, [pathname]);
+
+  if (pathname.startsWith('/resume')) return null;
 
   return (
     <>
       {/* Small dot that exactly follows cursor */}
       <motion.div
+        className="site-custom-cursor"
         style={{
           position: 'fixed',
           top: 0,
@@ -62,6 +69,7 @@ export default function CustomCursor() {
 
       {/* Larger trailing circle that expands on hover */}
       <motion.div
+        className="site-custom-cursor"
         style={{
           position: 'fixed',
           top: 0,
