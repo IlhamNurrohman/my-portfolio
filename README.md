@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ilham Nurrohman — Portfolio
 
-## Getting Started
+Portfolio pribadi untuk menampilkan pengalaman, keahlian, dan proyek pengembangan web.
 
-First, run the development server:
+**Website:** [ilhamnurrohman.github.io/my-portfolio](https://ilhamnurrohman.github.io/my-portfolio/)
+
+## Teknologi
+
+- Next.js App Router dengan static export
+- React dan TypeScript
+- Ant Design dan Framer Motion
+- React Three Fiber untuk elemen 3D
+- GitHub Pages untuk hosting
+
+## Menjalankan secara lokal
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Untuk membuat static build lokal:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+Hasil build tersedia di direktori `out/`.
 
-To learn more about Next.js, take a look at the following resources:
+## Fitur
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Portofolio proyek dengan halaman detail dan galeri gambar
+- Dukungan bahasa Indonesia dan Inggris
+- Tema terang dan gelap
+- CV dengan layout Executive Gutter dan ATS, serta unduhan PDF
+- Tampilan responsif untuk ponsel dan desktop
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploy ke GitHub Pages
 
-## Deploy on Vercel
+Workflow [Deploy portfolio to GitHub Pages](.github/workflows/deploy-pages.yml) membuat static build dan menerbitkannya setiap ada push ke branch `main`. Workflow juga bisa dijalankan manual dari tab **Actions**.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Untuk mengaktifkan Pages pertama kali, buka **Settings → Pages** pada repository, lalu pilih **GitHub Actions** sebagai source di bagian **Build and deployment**. Setelah itu, jalankan ulang workflow deploy bila run sebelumnya gagal.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+URL project site mengikuti nama repository:
+
+```text
+https://ilhamnurrohman.github.io/my-portfolio/
+```
